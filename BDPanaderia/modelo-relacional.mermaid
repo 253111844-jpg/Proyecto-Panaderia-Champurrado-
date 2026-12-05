@@ -1,0 +1,78 @@
+erDiagram
+  categorias ||--o{ productos : clasifica
+  productos ||--o{ movimientos_inventario : registra
+  usuarios ||--o{ movimientos_inventario : realiza
+  usuarios ||--o{ ventas : atiende
+  ventas ||--|{ detalle_ventas : contiene
+  productos ||--o{ detalle_ventas : se_vende_en
+  proveedores ||--o{ compras : surte
+  usuarios ||--o{ compras : captura
+  compras ||--|{ detalle_compras : contiene
+  productos ||--o{ detalle_compras : se_compra_en
+
+  usuarios {
+    int id_usuario PK
+    varchar nombre_completo
+    varchar usuario UK
+    varchar contrasena_hash
+    varchar rol
+    boolean activo
+  }
+  categorias {
+    int id_categoria PK
+    varchar nombre_categoria UK
+    varchar descripcion
+  }
+  productos {
+    int id_producto PK
+    int id_categoria FK
+    varchar codigo UK
+    varchar nombre
+    decimal precio_unitario
+    decimal costo_unitario
+    int stock_minimo
+    boolean activo
+  }
+  movimientos_inventario {
+    int id_movimiento PK
+    int id_producto FK
+    int id_usuario FK
+    varchar tipo_movimiento
+    int cantidad
+    datetime fecha_hora
+    varchar observacion
+  }
+  ventas {
+    int id_venta PK
+    int id_usuario FK
+    datetime fecha_hora
+    varchar estado
+  }
+  detalle_ventas {
+    int id_detalle_venta PK
+    int id_venta FK
+    int id_producto FK
+    int cantidad
+    decimal precio_unitario
+  }
+  proveedores {
+    int id_proveedor PK
+    varchar nombre UK
+    varchar telefono
+    boolean activo
+  }
+  compras {
+    int id_compra PK
+    int id_proveedor FK
+    int id_usuario FK
+    varchar folio UK
+    datetime fecha_hora
+    varchar estado
+  }
+  detalle_compras {
+    int id_detalle_compra PK
+    int id_compra FK
+    int id_producto FK
+    int cantidad
+    decimal costo_unitario
+  }
