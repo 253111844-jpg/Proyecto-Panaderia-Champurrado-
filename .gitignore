@@ -1,0 +1,17 @@
+# Compilación
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Credenciales: nunca al repositorio
+src/main/resources/db.properties
+.env
+
+# Volcado generado por tools/exportar_codigos.py
+todos_los_codigos.txt
+
+# Sistema
+Thumbs.db
+.DS_Store

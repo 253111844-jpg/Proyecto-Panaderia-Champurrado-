@@ -1,0 +1,7 @@
+# Copia este archivo como db.properties (no se sube al repositorio).
+# Es mejor definir las variables de entorno DB_URL, DB_USER y DB_PASSWORD en el servidor: tienen prioridad.
+# Usa los datos que entrega el proveedor. sslMode=REQUIRED cifra la conexión;
+# con VERIFY_CA o VERIFY_IDENTITY se valida además el certificado del servidor.
+db.url=jdbc:mysql://HOST:PUERTO/NOMBRE_BD?sslMode=REQUIRED
+db.user=USUARIO
+db.password=CONTRASENA
