@@ -1,0 +1,4 @@
+<%-- Mensajes de una sola vez: mensaje, error y avisos de las salidas de venta. --%>
+<c:if test="${not empty mensaje}"><p class="aviso-ok" role="status"><c:out value="${mensaje}"/></p></c:if>
+<c:if test="${not empty error}"><p class="error" role="alert"><c:out value="${error}"/></p></c:if>
+<c:forEach var="aviso" items="${avisos}"><p class="error">Aviso: <c:out value="${aviso}"/></p></c:forEach>

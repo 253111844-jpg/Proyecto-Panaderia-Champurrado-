@@ -1,0 +1,6 @@
+<%-- Lista de códigos para autocompletar los campos de producto (requiere el atributo productos). --%>
+<datalist id="lista-productos">
+  <c:forEach var="op" items="${productos}">
+    <option value="${op.codigo()}"><c:out value="${op.nombre()}"/> (hay ${op.stock()})</option>
+  </c:forEach>
+</datalist>

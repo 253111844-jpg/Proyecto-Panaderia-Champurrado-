@@ -1,0 +1,34 @@
+<%-- Cabecera común. La JSP que la incluye declara el taglib c y la variable titulo. --%>
+<c:set var="base" value="${pageContext.request.contextPath}"/>
+<c:set var="rol" value="${usuario.rol().name()}"/>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="es_MX"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${titulo}"/> · <c:out value="${negocio}"/></title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="${base}/static/img/favicon.png">
+  <link rel="stylesheet" href="${base}/static/css/editorial.css">
+</head>
+<body>
+<div class="contenedor">
+  <header class="barra">
+    <a class="marca" href="${base}/menu"><img class="logo" src="${base}/static/img/logo.png" alt="" width="204" height="160"><c:out value="${negocio}"/></a>
+    <nav class="nav">
+      <c:if test="${rol eq 'ADMIN' or rol eq 'CAJERO'}"><a href="${base}/ventas">Cobrar</a></c:if>
+      <c:if test="${rol eq 'ADMIN' or rol eq 'PANADERO'}"><a href="${base}/inventario">Inventario</a></c:if>
+      <c:if test="${rol eq 'ADMIN'}">
+        <a href="${base}/historial">Ventas</a>
+        <a href="${base}/productos">Productos</a>
+        <a href="${base}/compras">Compras</a>
+        <a href="${base}/usuarios">Usuarios</a>
+        <a href="${base}/reportes">Reportes</a>
+      </c:if>
+      <form method="post" action="${base}/logout" class="en-linea">
+        <button class="enlace" type="submit">Salir (<c:out value="${usuario.usuario()}"/>)</button>
+      </form>
+    </nav>
+  </header>
